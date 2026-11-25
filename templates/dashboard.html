@@ -4,53 +4,147 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dashboard - AI Video Studio</title>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#0b0a11;color:white;font-family:Arial,sans-serif;padding:20px}
-header{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+body{
+  margin:0;
+  background:#0b0a11;
+  color:white;
+  font-family:Arial,sans-serif;
+  padding:20px;
+}
+header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:12px;
+}
 h1{color:#c89aff}
 a{color:#e4caff;text-decoration:none}
-.panel{background:#191725;border:1px solid #48345e;border-radius:18px;padding:20px;margin:18px 0}
-button{background:#9149dc;color:white;border:0;border-radius:10px;padding:13px 18px;font-size:15px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.item{background:#252133;padding:18px;border-radius:12px}
+.panel{
+  background:#191725;
+  border:1px solid #48345e;
+  border-radius:18px;
+  padding:20px;
+  margin:18px 0;
+}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+}
+.item{
+  background:#252133;
+  padding:18px;
+  border-radius:12px;
+}
 small{color:#b9abc9}
-@media(max-width:450px){.grid{grid-template-columns:1fr}}
+.button{
+  display:inline-block;
+  background:#9149dc;
+  color:white;
+  padding:12px 16px;
+  border-radius:10px;
+  margin-top:8px;
+}
+@media(max-width:450px){
+  .grid{grid-template-columns:1fr}
+}
 </style>
 </head>
+
 <body>
 <header>
-<h1>AI VIDEO STUDIO</h1>
-<a href="/">Video Editor</a>
+  <h1>AI VIDEO STUDIO</h1>
+  <a href="/">Video Editor</a>
 </header>
 
 <section class="panel">
-<h2>Welcome to AI Video Studio! 🚀</h2>
-{% if logged_in %}
-<p>You are logged in as <b>{{ email }}</b></p>
-<a href="/logout">Logout</a>
-{% else %}
-<p>Explore our AI Video Studio. Login to access your personal account.</p>
-<a href="/login">Login</a> &nbsp; | &nbsp;
-<a href="/signup">Create Account</a>
-{% endif %}
+  <h2>Welcome to AI Video Studio!</h2>
+
+  {% if logged_in %}
+    <p>You are logged in as <b>{{ email }}</b></p>
+    <a href="/logout">Logout</a>
+  {% else %}
+    <p>Login to access your personal projects.</p>
+    <a href="/login">Login</a> |
+    <a href="/signup">Create Account</a>
+  {% endif %}
 </section>
 
 <section class="panel">
-<h2>Your Dashboard</h2>
-<div class="grid">
-<div class="item">🎬<h3>Video Editor</h3><small>Edit and export videos</small><p><a href="/">Open Editor →</a></p></div>
-<div class="item">📁<h3>My Projects</h3><small>Saved projects will appear here</small></div>
-<div class="item">🕘<h3>Projects History</h3><small>Your previous work</small></div>
-<div class="item">👤<h3>My Profile</h3><small>{% if logged_in %}{{ email }}{% else %}Login to view profile{% endif %}</small></div>
-</div>
+  <h2>Your Dashboard</h2>
+
+  <div class="grid">
+
+    <div class="item">
+      🎬
+      <h3>Video Editor</h3>
+      <small>Edit and export videos</small>
+      <p><a class="button" href="/">Open Editor →</a></p>
+    </div>
+
+    <div class="item">
+      📁
+      <h3>My Projects</h3>
+      <small>View and download saved videos</small>
+      <p><a class="button" href="/projects">Open Projects →</a></p>
+    </div>
+
+    <div class="item">
+      🕘
+      <h3>Projects History</h3>
+      <small>View your previous video projects</small>
+      <p><a href="/projects">View History →</a></p>
+    </div>
+
+    <div class="item">
+      👤
+      <h3>My Profile</h3>
+      <small>
+        {% if logged_in %}
+          {{ email }}
+        {% else %}
+          Login to view your profile
+        {% endif %}
+      </small>
+    </div>
+
+  </div>
 </section>
 
-<div class="item">
-  📁
-  <h3>My Projects</h3>
-  <small>View and download your saved videos</small>
-  <p><a href="/projects">Open My Projects →</a></p>
-</div>
-\n</body>
+<section class="panel">
+  <h2>AI Tools</h2>
+  <div class="grid">
+
+    <div class="item">
+      ✍️
+      <h3>AI Script Generator</h3>
+      <small>AI script generation feature planned</small>
+    </div>
+
+    <div class="item">
+      🎙️
+      <h3>AI Voice</h3>
+      <small>AI voice generation feature planned</small>
+    </div>
+
+    <div class="item">
+      🎞️
+      <h3>Text to Video</h3>
+      <small>AI video generation feature planned</small>
+    </div>
+
+    <div class="item">
+      🪄
+      <h3>Video Enhancer</h3>
+      <small>AI enhancement feature planned</small>
+    </div>
+
+  </div>
+</section>
+
+</body>
 </html>
