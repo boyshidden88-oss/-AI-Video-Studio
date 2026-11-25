@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Login - AI Video Studio</title>
+<link rel="stylesheet" href="/static/css/editor.css">
+</head>
+<body>
+<header><h2>AI VIDEO STUDIO</h2><a href="{{ url_for('home') }}">Back to editor</a></header>
+<section class="panel auth-panel">
+  <h3>Login</h3>
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% for category, message in messages %}<div class="flash {{ category }}">{{ message }}</div>{% endfor %}
+  {% endwith %}
+  <form method="post">
+    <label>Email</label>
+    <input type="email" name="email" required autocomplete="email" placeholder="you@example.com">
+    <label>Password</label>
+    <input type="password" name="password" required minlength="8" autocomplete="{{ 'new-password' if title == 'Create account' else 'current-password' }}" placeholder="At least 8 characters">
+    {% if title == 'Create account' %}
+    <label>Confirm password</label>
+    <input type="password" name="confirm_password" required minlength="8" autocomplete="new-password" placeholder="Repeat password">
+    {% endif %}
+    <button type="submit">Login</button>
+  </form>
+  {% if title == 'Create account' %}<p>Already registered? <a href="{{ url_for('login') }}">Login</a></p>
+  {% else %}<p>New here? <a href="{{ url_for('signup') }}">Create an account</a></p>{% endif %}
+</section>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+cd ~/AI-Video-Studio
+
+cp templates/projects.html templates/projects_backup.html
+
+python - <<'PY'
+from pathlib import Path
+
+p = Path("templates/projects.html")
+s = p.read_text()
+
+old = "<h3>{{ project.title }}</h3>
+<video controls preload="metadata" style="width:100%;max-width:600px;border-radius:12px;background:#000;">
+    <source src="{{ url_for('project_video', project_id=project.id) }}" type="video/mp4">
+    Your browser does not support video playback.
+</video>"
+new = '''<h3>{{ project.title }}</h3>
+<video controls preload="metadata" style="width:100%;max-width:600px;border-radius:12px;background:#000;">
+    <source src="{{ url_for('project_video', project_id=project.id) }}" type="video/mp4">
+    Your browser does not support video playback.
+</video>'''
+
+if old in s:
+    s = s.replace(old, new, 1)
+    p.write_text(s)
+    print("Video preview added!")
+else:
+    print("Project title line not found. No changes made.")
+PY
+grep -n "video controls" templates/projects.html
+
+
+python app.py
+<title>My Projects - AI Video Studio</title>
+<style>
+body{background:#0b0b12;color:#eee;font-family:Arial,sans-serif;padding:20px}
+.card{background:#191925;border:1px solid #57416e;border-radius:16px;padding:16px;margin:14px 0}
+a,button{color:#d6aaff}
+button{background:#352443;border:1px solid #8060a0;padding:10px;border-radius:8px}
+</style>
+</head>
+<body>
+<h1>My Projects</h1>
+<p><a href="/">Back to Editor</a></p>
+{% if projects %}
+{% for project in projects %}
+<div class="card">
+<h3>{{ project.title }}</h3>
+<p>Created: {{ project.created_at }}</p>
+<p><a href="{{ url_for('project_video', project_id=project.id) }}">Download video</a></p>
+<form method="post" action="{{ url_for('project_delete', project_id=project.id) }}">
+<button type="submit">Delete project</button>
+</form>
+</div>
+{% endfor %}
+{% else %}
+<p>No saved projects yet. Login and export a video to save it here.</p>
+{% endif %}
+</body>
+</html>

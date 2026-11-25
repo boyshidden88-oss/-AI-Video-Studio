@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Video Studio</title>
+<link rel="stylesheet" href="/static/css/editor.css">
+</head>
+<body>
+
+<header>
+  <h2>AI VIDEO STUDIO</h2>
+  <nav class="account-nav">
+  {% if current_user_email %}
+    <span class="user-email">{{ current_user_email }}</span>
+    <a href="{{ url_for('logout') }}">Logout</a>
+  {% else %}
+    <a href="{{ url_for('login') }}">Login</a>
+    <a href="{{ url_for('signup') }}" class="nav-primary">Sign up</a>
+  {% endif %}
+</nav>
+<span>PREMIUM v1.1</span>
+</header>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% for category, message in messages %}
+    <div class="flash {{ category }}">{{ message }}</div>
+  {% endfor %}
+{% endwith %}
+<section class="panel">
+  <h3>Video Preview</h3>
+  <video id="player" controls></video>
+  <input type="file" id="videoFile" accept="video/*">
+</section>
+
+<section class="panel">
+  <h3>Video Editing</h3>
+
+  <label>Filter</label>
+  <select id="filter">
+    <option value="none">Original</option>
+    <option value="bright">Bright</option>
+    <option value="bw">Black & White</option>
+    <option value="vintage">Vintage</option>
+  </select>
+
+  <label>Aspect Ratio</label>
+  <select id="ratio">
+    <option value="original">Original</option>
+    <option value="9:16">9:16 - Reels</option>
+    <option value="16:9">16:9 - YouTube</option>
+    <option value="1:1">1:1 - Square</option>
+  </select>
+
+  <label>Start Time (seconds)</label>
+  <input type="number" id="start" value="0" min="0" step="0.1">
+
+  <label>End Time (seconds, 0 = full video)</label>
+  <input type="number" id="end" value="0" min="0" step="0.1">
+
+  <label>Text Overlay</label>
+  <input type="text" id="overlay" placeholder="Write your video text">
+
+  <label>Background Music</label>
+  <input type="file" id="music" accept="audio/*">
+</section>
+
+<section class="panel">
+  <h3>Timeline Preview</h3>
+  <input type="range" id="seek" min="0" max="100" value="0">
+  <div class="track">VIDEO TRACK</div>
+  <div class="track">AUDIO TRACK</div>
+  <div class="track">TEXT TRACK</div>
+  <button id="split">Mark Split Point</button>
+  <p id="splitInfo">No split points marked</p>
+</section>
+
+<section class="panel">
+  <button id="export">EXPORT VIDEO</button>
+  <p id="status">Ready to edit</p>
+</section>
+
+<script src="/static/js/editor.js"></script>
+</body>
+</html>

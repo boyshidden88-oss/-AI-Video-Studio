@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+instance/
+uploads/
+exports/
+backups/
+*.backup
+app_backup.py
+app_dashboard_backup.py
+app_v03_backup.py
+templates/projects_backup.html
